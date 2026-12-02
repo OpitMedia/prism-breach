@@ -1,0 +1,14 @@
+out/
+kit/
+*.tgz
+smoke-test.mjs
+smoke.png
+*.log
+checkpoint/
+
+# dev scripts (not part of deliverable)
+capture-screenshots.mjs
+debug-sim.mjs
+final-qa.mjs
+test-game.mjs
+sweep-seeds.mjs
