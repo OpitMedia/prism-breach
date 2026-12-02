@@ -12,3 +12,4 @@ debug-sim.mjs
 final-qa.mjs
 test-game.mjs
 sweep-seeds.mjs
+verify-keypair.mjs

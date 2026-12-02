@@ -77,6 +77,14 @@ export function createAudio() {
   const sfx = {
     shoot() { tone({ type: 'square', from: 920, to: 240, dur: 0.07, vol: 0.05 }); },
     bank() { tone({ type: 'triangle', from: 1300, to: 1900, dur: 0.09, vol: 0.07 }); },
+    refract() {
+      // the prism shattering: a bright chord that falls away
+      [1568, 1976, 2349].forEach((f, i) => tone({ type: 'triangle', from: f, to: f * 0.7, dur: 0.16, vol: 0.045, delay: i * 0.018 }));
+    },
+    charge() { tone({ type: 'sawtooth', from: 180, to: 900, dur: 0.5, vol: 0.08 }); },
+    mortar() { tone({ type: 'square', from: 260, to: 90, dur: 0.16, vol: 0.08 }); noise({ dur: 0.14, vol: 0.09, from: 900, to: 200 }); },
+    warden() { tone({ type: 'sawtooth', from: 140, to: 70, dur: 0.5, vol: 0.12 }); },
+    sweep() { noise({ dur: 0.8, vol: 0.14, from: 400, to: 3200, type: 'highpass' }); tone({ type: 'sawtooth', from: 70, to: 260, dur: 0.9, vol: 0.13 }); },
     kill() { noise({ dur: 0.16, vol: 0.16, from: 2600, to: 300 }); tone({ type: 'sawtooth', from: 300, to: 60, dur: 0.16, vol: 0.10 }); },
     bigKill() {
       noise({ dur: 0.55, vol: 0.3, from: 1800, to: 60 });

@@ -2,8 +2,8 @@
 // (several in a slow frame, none in a fast one), and the renderer paints what is there. The game
 // moves between four screens: title, play, paused and game over.
 //
-// ?seed=N fixes the wave pattern. ?shot=start|play|boss|end (with &seed=N) stages that scene
-// instead of running the loop, paints it twice and sets window.__shotReady for a screenshot.
+// ?seed=N fixes the wave pattern. ?shot=play|combat|boss|end|title (with &seed=N) stages that
+// scene instead of running the loop, paints it twice and sets window.__shotReady for a screenshot.
 import { VIEW } from './config.js';
 import { createAudio } from './audio.js';
 import { mulberry32 } from './utils.js';
@@ -25,7 +25,7 @@ const seed = Number.isInteger(seedParam) ? seedParam >>> 0 : Math.floor(Math.ran
 
 const canvas = document.getElementById('game');
 const audio = createAudio();
-const world = createWorld(mulberry32(seed));
+let world = createWorld(mulberry32(seed));
 const renderer = createRenderer(canvas);
 
 function readBest() {
@@ -63,7 +63,8 @@ function playSounds() {
 }
 
 function runShot(name) {
-  const scene = stageShot(name, world);
+  const scene = stageShot(name, (s) => createWorld(mulberry32(s)));
+  world = scene.world;
   screen = scene.screen;
   let painted = 0;
   function paint() {
